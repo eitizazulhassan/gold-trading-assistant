@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0a1020"><meta name="description" content="XAUUSDT Binance Gold trading analysis, levels, risk planner and US events"><link rel="manifest" href="manifest.webmanifest"><title>Gold Trading Assistant PRO V1.3 Stable</title>
+<style>
+:root{color-scheme:dark;--bg:#080f1c;--p:#111c2c;--p2:#17263a;--line:#2b3b51;--fg:#e8f1fb;--muted:#94a9bf;--gold:#f8bd51;--green:#45d39a;--red:#ff7a89;--blue:#75bafc}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#07111e,#0b1220 55%,#0e1927);font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;color:var(--fg)}.app{max-width:1250px;margin:auto;padding:16px}header{display:flex;align-items:center;gap:12px;margin:0 0 18px;flex-wrap:wrap}h1{font-size:23px;margin:0;color:var(--gold);letter-spacing:.3px}h2{font-size:17px;margin:0 0 14px}h3{font-size:14px;color:var(--gold);margin:14px 0 8px}p{line-height:1.65}small,.hint{color:var(--muted);font-size:12px}small{line-height:1.5}.head-sub{font-size:12px;color:var(--muted)}.badge{border:1px solid var(--line);padding:5px 10px;border-radius:20px;font-size:11px;color:var(--muted);background:#0e1826}.logo{font-size:30px}.hero{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:12px}.card{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(16,29,45,.94);box-shadow:0 10px 25px #0002}.mini{min-height:104px}.kpi{font-size:23px;font-weight:750;margin:7px 0;direction:ltr;text-align:right}.statdesc{color:var(--muted);font-size:12px}main{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-top:14px}.stack{display:flex;flex-direction:column;gap:14px}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}label{display:block;font-size:12px;color:var(--muted);margin:6px 0}input,select,button{background:var(--p2);color:var(--fg);border:1px solid #3a4b5f;border-radius:9px;padding:10px 11px;font:inherit;font-size:13px;max-width:100%}input{direction:ltr;text-align:right}input[type=number]{width:100%}input[type=datetime-local]{direction:ltr}button{cursor:pointer;font-weight:650}button:hover{filter:brightness(1.12)}button.primary{background:#c58c27;border-color:#e8aa36;color:#14100a}.button-small{padding:8px 10px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.notice{border:1px solid #6e582a;border-radius:10px;padding:11px;background:#2b2619;color:#f2d78b;font-size:13px;line-height:1.65}.warn{border-color:#793b46;background:#34212a;color:#ffc6cb}.okay{border-color:#326f5d;background:#17382d;color:#a6f0d0}.red{color:var(--red)!important}.green{color:var(--green)!important}.blue{color:var(--blue)!important}.gold{color:var(--gold)!important}.level{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #27384b;font-size:14px}.level strong{direction:ltr}.signal{font-size:22px;font-weight:800;margin:8px 0}.tokens{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.token{background:#1d2d42;padding:5px 9px;border:1px solid #30465c;border-radius:14px;font-size:11px}.chartwrap{position:relative;height:365px;margin-top:12px}canvas{display:block;width:100%;height:100%;touch-action:pan-y}#chartLegend{margin-top:10px;font-size:12px;color:var(--muted)}.hr{border:0;border-top:1px solid var(--line);margin:16px 0}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:350px}td,th{text-align:right;padding:9px 6px;border-bottom:1px solid #2a3b4d;font-size:12px}th{color:#a9c0d3;font-weight:600}.pill{display:inline-block;border:1px solid #425164;padding:3px 7px;border-radius:14px;font-size:11px}.event{padding:11px 0;border-bottom:1px solid #2a3b4d}.event:last-child{border:0}.event-title{font-size:13px;font-weight:680}.event-meta{font-size:11px;color:var(--muted);line-height:1.7}.event-pill{border-radius:12px;padding:2px 6px;background:#563427;color:#ffd2bd}.links{display:flex;gap:10px;flex-wrap:wrap}.links a{color:#9ccfff;font-size:12px;text-decoration:none}.fixedfooter{position:static;background:#0f1926e9;backdrop-filter:blur(10px);margin-top:15px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:#b6c8d7}.spacer{flex:1}.subhead{font-size:12px;color:#b6c9da}.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}.field{min-width:0}.field input{width:100%}.titleline{display:flex;gap:10px;align-items:center}.tab{padding:7px 12px;border-radius:20px;border-color:#38506a}.tab.active{background:#b7852b;color:#121212;border-color:#dba544}.hide{display:none}#refresh{min-width:150px}#priceDirection{font-size:15px;font-weight:750;margin:4px 0;direction:ltr;text-align:right}#priceFreshness,#markStatus,#dayChange{font-size:11px;margin-top:5px}.flash-up{color:#45d39a!important}.flash-down{color:#ff7a89!important}.flash-flat{color:#b5c5d5!important}.level-broken{color:#f8bd51}.quote-meta{border-top:1px solid var(--line);padding-top:7px;margin-top:8px}
+@media(max-width:900px){.hero{grid-template-columns:repeat(2,1fr)}main{grid-template-columns:1fr}.app{padding:11px}h1{font-size:21px}.chartwrap{height:310px}}@media(max-width:440px){.card{padding:13px}.kpi{font-size:19px}.grid3{grid-template-columns:repeat(2,1fr)}.chartwrap{height:260px}h1{font-size:19px}}
+</style></head><body><div class="app">
+<header><div class="logo">🥇</div><div><h1>Gold Trading Assistant <span style="color:#fff">PRO V1.3 Stable</span></h1><div class="head-sub">Binance Live • TradingView Reference • USD News • Risk</div></div><div class="spacer"></div><span id="connection" class="badge">ڈیٹا کنیکٹ نہیں ہوا</span><button id="refresh" class="primary">↻ Live Data Refresh</button></header>
+<div class="notice" id="mainNotice">یہ تجزیاتی ٹول ہے، خودکار ٹریڈنگ یا منافع کی ضمانت نہیں۔ صرف ڈیٹا کنیکٹ ہونے اور مارکیٹ کھلی ہونے پر ریئل سگنل دکھاتا ہے۔</div>
+<div class="card" style="margin:12px 0"><div class="row"><div class="controls"><label>مارکیٹ <select id="market"><option value="futures">Gold XAUUSDT • Futures (Long/Short)</option><option value="spot">PAXGUSDT • Spot (Buy/Sell holdings)</option></select></label><label>ٹائم فریم <select id="tf"><option>5m</option><option selected>15m</option><option>1h</option><option>4h</option></select></label></div><div class="controls"><span class="badge">Price: live ticks / Mark: 1s • Levels: live recomputation</span><span class="badge" id="updated">Last update: —</span></div></div></div>
+<section class="card" style="margin:12px 0" aria-label="Quick trading setup"><div class="row"><h2 style="margin:0">⚡ Gold Trade Decision</h2><strong id="quickSignal" class="signal gold" style="font-size:20px;margin:0">WAIT • NO TRADE</strong></div><p class="hint" id="quickReason" style="margin:7px 0">Live Binance candles کا انتظار۔ TradingView ایک الگ reference ہے، خودکار signal input نہیں۔</p><div class="grid3"><div class="level"><span>Entry</span><strong id="quickEntry">—</strong></div><div class="level"><span>Stop Loss</span><strong id="quickStop">—</strong></div><div class="level"><span>Target TP1</span><strong id="quickTarget">—</strong></div></div><div class="level" style="margin-top:5px"><span>Projected TP2</span><strong id="quickTarget2">—</strong></div><div id="watchPlan" class="notice" style="margin-top:9px;font-size:12px">Waiting for live support / resistance watch levels.</div><div class="hint" style="margin-top:9px" id="tradeVerification">News feed cached/delayed ہوسکتی ہے؛ Actual/Forecast فوراً verified نہیں سمجھے جائیں گے۔</div></section>
+<section class="hero"><div class="card mini"><div class="statdesc">Gold LAST TRADED Price (USDT)</div><div class="kpi" id="price">—</div><div id="priceDirection" class="flash-flat">↔ Waiting for quote</div><div class="statdesc" id="priceSrc">Binance WebSocket connecting…</div><div id="priceFreshness" class="statdesc">Last tick: —</div><div class="quote-meta"><div id="dayChange" class="statdesc">24h: —</div><div id="markStatus" class="statdesc">Futures mark price (1s): —</div></div></div><div class="card mini"><div class="statdesc">Trend</div><div class="kpi" id="trend">—</div><div class="statdesc" id="rsi">RSI: —</div></div><div class="card mini"><div class="statdesc">Nearest Support</div><div class="kpi green" id="support">—</div><div class="statdesc" id="supportTouches">Level confirmation: —</div></div><div class="card mini"><div class="statdesc">Nearest Resistance</div><div class="kpi red" id="resistance">—</div><div class="statdesc" id="resTouches">Level confirmation: —</div></div></section>
+<div id="levelAlert" class="notice" style="margin:10px 0">Support/Resistance are estimated from CLOSED candles. Waiting for valid levels.</div>
+<div id="marketNotice" class="hint" style="margin:3px 0 10px"></div>
+
+<main>
+<div class="stack"><section class="card"><div class="row"><h2>📊 Gold Price Chart + Support / Resistance</h2><span id="chartTF" class="badge">15m • closed candles</span></div><div class="chartwrap"><canvas id="chart"></canvas></div><div id="chartLegend">🟩 سپورٹ 🟥 ریزسٹنس 🟨 انٹری 🔴 اسٹاپ 🔵 ٹارگٹ</div><p class="hint">چارٹ آخری بند ہونے والی کینڈلز دکھاتا ہے؛ ڈیشڈ لائنز اندازاً تجزیاتی لیول ہیں، ایکسچینج آرڈرز نہیں۔</p></section>
+<section class="card" id="tvPanel"><div class="row"><h2>📈 TradingView Technical Analysis</h2><span class="badge">Independent reference • not API signal</span></div><p class="hint">TradingView کا Strong Buy / Buy / Neutral / Sell / Strong Sell یہاں الگ دیکھیں۔ یہ rating ہمارے Binance Entry/SL/TP میں خودکار طور پر داخل نہیں ہوتی۔ دونوں کے مخالف ہونے پر ٹریڈ سے پہلے مزید تصدیق کریں۔</p>
+<div id="tvFutures" class="tradingview-widget-container" style="width:100%;min-height:450px"><div class="tradingview-widget-container__widget"></div><div style="font-size:11px;padding:8px 0"><a href="https://www.tradingview.com/symbols/XAUUSDT.P/technicals/?exchange=BINANCE" target="_blank" rel="noopener noreferrer" style="color:#9ccfff">TradingView • BINANCE:XAUUSDT.P Technical Analysis</a></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>{"colorTheme":"dark","displayMode":"multiple","isTransparent":false,"locale":"en","interval":"15m","disableInterval":false,"width":"100%","height":425,"symbol":"BINANCE:XAUUSDT.P","showIntervalTabs":true}</script></div>
+<div id="tvSpot" class="tradingview-widget-container hide" style="width:100%;min-height:450px"><div class="tradingview-widget-container__widget"></div><div style="font-size:11px;padding:8px 0"><a href="https://www.tradingview.com/symbols/PAXGUSDT/technicals/?exchange=BINANCE" target="_blank" rel="noopener noreferrer" style="color:#9ccfff">TradingView • BINANCE:PAXGUSDT Technical Analysis</a></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>{"colorTheme":"dark","displayMode":"multiple","isTransparent":false,"locale":"en","interval":"15m","disableInterval":false,"width":"100%","height":425,"symbol":"BINANCE:PAXGUSDT","showIntervalTabs":true}</script></div>
+<div class="card" style="background:#0b1626;margin:10px 0;padding:11px"><div class="row"><label for="tvManual">TradingView rating آپ نے خود کیا دیکھی؟ (optional)</label><select id="tvManual"><option value="unread">Not checked / unavailable</option><option value="strongbuy">Strong Buy</option><option value="buy">Buy</option><option value="neutral">Neutral</option><option value="sell">Sell</option><option value="strongsell">Strong Sell</option></select></div><div id="tvCompare" class="hint">TradingView Free widget سے خودکار data extraction دستیاب نہیں؛ manual rating صرف conflict warning کے لیے ہے۔</div></div>
+<p class="hint">TradingView کی Free Widget معلومات ممکنہ طور پر Binance سے مختلف تاخیر یا calculations رکھ سکتی ہیں۔ TradingView کے Webhook alerts ہماری ایپ میں براہ راست لینے کے لیے paid webhook access + server چاہیے، وہ ابھی فعال نہیں۔</p></section>
+<section class="card"><div class="row"><h2>🗞️ US Economic Calendar</h2><span id="macroBadge" class="badge">Calendar: not yet verified</span></div><div class="notice">CPI، NFP، PCE اور Fed ریلیز کے قریب AI سگنل بند ہو سکتے ہیں۔ صرف خبر کی سرخی دیکھ کر Buy/Sell نہ کریں؛ actual بمقابلہ forecast کے بعد قیمت کا ری ٹیسٹ ضروری ہے۔</div><div class="row" style="margin-top:12px"><h3>Gold-relevant US economic events (High first • Pakistan time • 3rd-party)</h3><button id="loadCalendar" class="button-small">↻ Refresh US Data</button></div><div id="eventList"></div><div id="autoMacro" class="notice" style="margin-top:10px">News surprise bias: no verified fresh actual/forecast data.</div><div class="hint" id="feedStatus">Free calendar API (15-minute cache). Actual/Forecast missing means not confirmed.</div><hr class="hr"/><h3>🔍 Data surprise analyzer (actual vs forecast)</h3><p class="hint">لائیو فیڈ اگر Actual فراہم نہ کرے تو اعداد درج کریں۔ نتیجہ خبر کی ممکنہ سمت ہے، ٹریڈ کا آرڈر نہیں۔</p><div class="grid3"><div class="field"><label>Report</label><select id="reportType"><option value="CPI">CPI Inflation</option><option value="NFP">NFP Jobs</option><option value="PCE">Core PCE Inflation</option><option value="PPI">PPI Inflation</option><option value="CLAIMS">Jobless Claims</option><option value="UNEMP">Unemployment Rate</option><option value="RATE">FOMC Interest Rate</option></select></div><div class="field"><label>Forecast (same unit)</label><input type="number" step="any" id="forecast" placeholder="مثال 0.3"></div><div class="field"><label>Actual (same unit)</label><input type="number" step="any" id="actual" placeholder="مثال 0.2"></div></div><div class="row" style="margin-top:10px"><button id="assess" class="primary button-small">Analyze News</button><span class="hint">Manual values • user must verify source</span></div><div id="macroResult" class="notice" style="margin-top:10px">ابھی کوئی Actual/Forecast درج نہیں کیا گیا۔</div><div class="links" style="margin-top:14px"><a href="https://www.bls.gov/schedule/" target="_blank" rel="noopener">BLS official dates ↗</a><a href="https://www.bea.gov/news/schedule" target="_blank" rel="noopener">BEA / PCE ↗</a><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener">FOMC ↗</a><a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener">Forex Factory ↗</a></div></section></div>
+<div class="stack"><section class="card"><h2>🎯 Trade Setup Engine</h2><span id="signalKind" class="badge">Waiting for data</span><div class="signal" id="signal">WAIT / NO TRADE</div><p class="subhead" id="reason">Binance سے ڈیٹا آنے پر تازہ ترین مکمل کینڈل، ٹرینڈ، RSI اور والیوم چیک ہوں گے۔</p><div class="tokens" id="reasons"></div><div class="level"><span>Entry zone</span><strong id="entry">—</strong></div><div class="level"><span>Stop Loss</span><strong id="stop">—</strong></div><div class="level"><span>Take Profit 1</span><strong id="tp1">—</strong></div><div class="level"><span>Projected Take Profit 2</span><strong id="tp2">—</strong></div><div class="level"><span>Est. Risk/Reward (TP1)</span><strong id="rr">—</strong></div><div class="level"><span>Signal quality (not probability)</span><strong id="score">—</strong></div><p class="hint" id="signalExplain">سیٹ اپ بننے سے پہلے WAIT عام اور درست نتیجہ ہے۔</p></section>
+<section class="card"><h2>💵 Risk & Position Calculator</h2><div class="grid2"><div><label>Risk / trade (USDT)</label><select id="risk"><option value="5">$5</option><option selected value="10">$10</option><option value="15">$15</option></select></div><div><label>Desired net profit (USDT)</label><select id="profit"><option>5</option><option selected>10</option><option>15</option></select></div><div><label>Available margin (USDT)</label><input id="margin" type="number" min="1" step="1" value="100"></div><div><label>Leverage (Futures)</label><select id="lev"><option value="1">1x</option><option selected value="2">2x</option><option value="3">3x</option><option value="5">5x ⚠️</option><option value="10">10x ⚠️</option></select></div><div><label>Est. taker fee / side (%)</label><input id="fee" type="number" step="0.001" value="0.05"></div><div><label>Current minimum/step size</label><div id="steps" class="badge" style="margin-top:13px">Checking exchange info…</div></div></div><div id="positionResult" class="notice" style="margin-top:12px">حجم حساب کرنے کے لیے Live Data درکار ہے۔</div><p class="hint">سائز Qty (Gold units) اور Binance کی min quantity/step کے مطابق ہوگا۔ فیس کا تخمینہ ہے؛ funding, slippage اور liquidation شامل نہیں۔ زیادہ leverage نقصان تیز کر سکتا ہے۔</p></section>
+<section class="card"><h2>🔎 Key Indicator Readings</h2><div class="level"><span>EMA 20</span><strong id="ema20">—</strong></div><div class="level"><span>EMA 50</span><strong id="ema50">—</strong></div><div class="level"><span>ATR (14)</span><strong id="atr">—</strong></div><div class="level"><span>Volume vs 20 average</span><strong id="volume">—</strong></div><div class="level"><span>1H trend confirmation</span><strong id="higher">—</strong></div><div class="level"><span>Latest closed candle</span><strong id="closed">—</strong></div></section>
+<section class="card"><h2>🛡️ Trading Safety Rules</h2><p class="hint">• High impact خبر سے 30 منٹ پہلے اور 20 منٹ بعد NO TRADE۔<br>• Confirmed support bounce یا breakout/retest نہ ہو تو WAIT۔<br>• Risk/Reward 1.5 سے کم ہو تو سیٹ اپ مسترد۔<br>• Exchange minimum order نہ بنے یا margin کافی نہ ہو تو سائز مسترد۔<br>• Spot PAXG میں نئی short sell trade نہیں ہوتی۔<br>• News data unavailable/stale ہو تو confirmed entry نہیں دکھائیں گے۔<br>• VPN یا geo-block bypass کے لیے app استعمال نہ کریں۔</p><div class="links"><a href="https://www.binance.com/en/futures/XAUUSDT" target="_blank" rel="noopener">Open XAUUSDT Futures ↗</a><a href="https://www.binance.com/en/trade/PAXG_USDT" target="_blank" rel="noopener">Open PAXG Spot ↗</a></div></section></div>
+</main><div class="fixedfooter" id="statusbar">Live data not yet verified • API key required نہیں • No automatic trading • V1.3 is not backtested</div>
+</div>
+<script>
+'use strict';
+const $ = id=>document.getElementById(id);
+const fmt=(n,d=2)=>n!==null&&n!==undefined&&n!==''&&Number.isFinite(+n)?Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now = ()=>Date.now();
+let candles=[], analysis=null, livePrice=null, lastSuccess=0, exchangeRules=null, feedEvents=[], busy=false, intervalTimer=null;
+// Trade price is from exchange executions, mark price is a distinct 1-second futures stream.
+// Neither stream fabricates price movements during quiet markets or network outages.
+let marketSocket=null, marketSocketGeneration=0, reconnectTimer=null, reconnectDelay=3000;
+let socketOpenedAt=0,lastSocketPacketAt=0,lastTradeAt=0,lastMarkAt=0,markPrice=null;
+let quoteOrigin='NONE',priceLastPainted=null,change24h=null, socketLastMarket='';
+let currentMode='futures';
+let newsCheckedAt=0,newsFeedOk=false,newsProvider='';
+let lastAnalysisRefreshAt=0;
+let manualTvRating='unread';
+const officialEvents=[]; // No hardcoded release dates: only online calendar dates are shown as such.
+function selectedSymbol(){return currentMode==='futures'?'XAUUSDT':'PAXGUSDT'}
+function marketUrls(path){return currentMode==='futures'?[
+ 'https://fapi.binance.com/fapi/v1/'+path,'https://fapi1.binance.com/fapi/v1/'+path,'https://fapi2.binance.com/fapi/v1/'+path,
+ 'https://fapi3.binance.com/fapi/v1/'+path
+ ]:[ 'https://data-api.binance.vision/api/v3/'+path,'https://api.binance.com/api/v3/'+path,'https://api1.binance.com/api/v3/'+path]}
+async function timedFetch(url,ms=7200){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{let r=await fetch(url,{signal:c.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if(data&&data.code&&data.msg)throw Error(data.msg);return data}finally{clearTimeout(t)}}
+async function fallbackJSON(path){let errors=[];for(let u of marketUrls(path)){try{return {data:await timedFetch(u),host:new URL(u).hostname}}catch(e){errors.push(e.message)}}throw Error('Binance endpoints not reachable: '+errors.join(' / '))}
+function quoteAge(ts){if(!ts)return '—';const age=Math.max(0,Math.floor((now()-ts)/1000));return age<60?age+'s ago':Math.floor(age/60)+'m '+(age%60)+'s ago'}
+function recordTradePrice(p,source){
+ if(!Number.isFinite(p)||p<=0)return;
+ livePrice=p;lastTradeAt=now();quoteOrigin=source;
+ if(analysis && source==='WS')analysis.p=p;
+}
+function drawQuote(){
+ const age=lastTradeAt?now()-lastTradeAt:Infinity;
+ const realtime=quoteOrigin==='WS'&&age<=12000;
+ const has=Number.isFinite(livePrice)&&livePrice>0;
+ const priceEl=$('price');priceEl.textContent=has?fmt(livePrice,2):'—';
+ const previous=priceLastPainted;
+ if(has){
+  const direction=$('priceDirection');
+  if(previous===null){direction.textContent='↔ Starting live quote';direction.className='flash-flat';}
+  else{const diff=livePrice-previous;direction.textContent=(diff>0?'▲ +':diff<0?'▼ −':'↔ ')+fmt(Math.abs(diff),2)+' USDT / last screen update';direction.className=diff>0?'flash-up':diff<0?'flash-down':'flash-flat'}
+  priceLastPainted=livePrice;
+ }
+ $('priceFreshness').textContent='Last traded quote: '+quoteAge(lastTradeAt);
+ $('priceSrc').textContent=realtime?'● REAL-TIME • Binance trade feed':(quoteOrigin==='REST'&&age<60000?'○ REST fallback • ~45s':quoteOrigin==='WS'?'⚠️ STREAM DELAY — stale':'NOT LIVE • no current feed');
+ $('priceSrc').className='statdesc '+(realtime?'green':'gold');
+ const ch=$('dayChange');ch.textContent='24h: '+(change24h===null?'—':(change24h>=0?'▲ +':'▼ ')+fmt(change24h,2)+'%');ch.className='statdesc '+(change24h===null?'':change24h>=0?'green':'red');
+ $('markStatus').textContent=currentMode==='futures'?'Futures MARK (1-second stream): '+(Number.isFinite(markPrice)?fmt(markPrice,2):'—')+' • '+quoteAge(lastMarkAt):'Spot: no futures mark price';
+ if(analysis && (!realtime && age>12000)){
+  $('signal').textContent='NO VERIFIED LIVE TRADE PRICE — WAIT';$('signal').className='signal red';
+  $('reason').textContent='Price feed delayed / REST only. Reconnect to live WebSocket before making any trading decision.';$('quickSignal').textContent='WAIT • STALE PRICE';$('quickSignal').className='signal red';$('quickReason').textContent='Binance tick feed delayed';$('quickEntry').textContent=$('quickStop').textContent=$('quickTarget').textContent=$('quickTarget2').textContent='—';
+ }
+ if(realtime && analysis && ($('signal').textContent==='NO VERIFIED LIVE TRADE PRICE — WAIT'||$('quickSignal').textContent==='WAIT • LIVE FEED REQUIRED'))writeData();
+ if(realtime){setStatus('LIVE TICKS • '+selectedSymbol(),'green');}
+ else if(quoteOrigin==='REST' && age<60000){setStatus('REST FALLBACK • not every second','gold');}
+ else if(quoteOrigin==='WS')setStatus('STREAM STALE • NO TRADE','red');
+ else setStatus('NO LIVE PRICE • NO TRADE','red');
+}
+function stopStream(){
+ marketSocketGeneration++;
+ if(reconnectTimer){clearTimeout(reconnectTimer);reconnectTimer=null}
+ if(marketSocket){const old=marketSocket;marketSocket=null;old.onmessage=old.onopen=old.onerror=old.onclose=null;try{old.close()}catch(_){}}
+}
+function scheduleReconnect(token){
+ if(token!==marketSocketGeneration||document.visibilityState==='hidden'||reconnectTimer)return;
+ reconnectTimer=setTimeout(()=>{reconnectTimer=null;if(token===marketSocketGeneration)startStream()},reconnectDelay);
+ reconnectDelay=Math.min(30000,Math.round(reconnectDelay*1.6));
+}
+function startStream(){
+ stopStream();
+ if(document.visibilityState==='hidden'||!navigator.onLine){return}
+ const token=marketSocketGeneration, mode=currentMode, sym=selectedSymbol().toLowerCase();
+ const streams=mode==='futures'?[sym+'@aggTrade',sym+'@markPrice@1s',sym+'@miniTicker']:[sym+'@trade',sym+'@miniTicker'];
+ const url=(mode==='futures'?'wss://fstream.binance.com/market/stream?streams=':'wss://stream.binance.com:9443/stream?streams=')+streams.join('/');
+ let ws;try{ws=new WebSocket(url)}catch(_){scheduleReconnect(token);return}
+ marketSocket=ws;socketOpenedAt=now();lastSocketPacketAt=0;
+ ws.onopen=()=>{if(token!==marketSocketGeneration){ws.close();return}reconnectDelay=3000;};
+ ws.onmessage=e=>{
+  if(token!==marketSocketGeneration||mode!==currentMode)return;
+  let m;try{m=JSON.parse(e.data)}catch(_){return}
+  const d=m.data||m,stream=String(m.stream||'').toLowerCase();
+  if(!d||d.s!==selectedSymbol())return;
+  lastSocketPacketAt=now();
+  if(stream.endsWith('@aggtrade')||stream.endsWith('@trade')||d.e==='aggTrade'||d.e==='trade')recordTradePrice(Number(d.p),'WS');
+  else if(stream.includes('markprice')||d.e==='markPriceUpdate'){const v=Number(d.p);if(Number.isFinite(v)&&v>0){markPrice=v;lastMarkAt=now()}}
+  else if(stream.endsWith('@miniticker')||d.e==='24hrMiniTicker'){
+   const o=Number(d.o),c=Number(d.c);if(o>0&&Number.isFinite(c))change24h=(c-o)/o*100;
+   if(now()-lastTradeAt>10000&&c>0)recordTradePrice(c,'WS');
+  }
+ };
+ ws.onerror=()=>{if(token===marketSocketGeneration){try{ws.close()}catch(_){}}};
+ ws.onclose=()=>{if(token!==marketSocketGeneration)return;if(marketSocket===ws)marketSocket=null;scheduleReconnect(token)};
+}
+function average(a){return a.length?a.reduce((s,x)=>s+x,0)/a.length:NaN}
+function ema(values,period){if(values.length<period)return NaN;let e=average(values.slice(0,period)),k=2/(period+1);for(let i=period;i<values.length;i++)e=values[i]*k+e*(1-k);return e}
+function rsi(v,n=14){if(v.length<n+2)return NaN;let g=0,l=0;for(let i=1;i<=n;i++){const d=v[i]-v[i-1];g+=Math.max(0,d)/n;l+=Math.max(0,-d)/n}for(let i=n+1;i<v.length;i++){let d=v[i]-v[i-1];g=(g*(n-1)+Math.max(0,d))/n;l=(l*(n-1)+Math.max(0,-d))/n}return l===0?(g===0?50:100):100-100/(1+g/l)}
+function atr(a,n=14){if(a.length<n+1)return NaN;let tr=[];for(let i=1;i<a.length;i++){const x=a[i],p=a[i-1];tr.push(Math.max(x.high-x.low,Math.abs(x.high-p.close),Math.abs(x.low-p.close)))}let z=average(tr.slice(0,n));for(let i=n;i<tr.length;i++)z=(z*(n-1)+tr[i])/n;return z}
+function trimClosed(raw){const n=now();return raw.map(x=>({time:+x[0],open:+x[1],high:+x[2],low:+x[3],close:+x[4],vol:+x[5],end:+x[6]})).filter(x=>x.end<n-500 && [x.open,x.high,x.low,x.close,x.vol].every(Number.isFinite))}
+function pivotLevels(a,which,volatility){let pts=[];for(let i=3;i<a.length-3;i++){let v=a[i][which];if(which==='low'){if(a.slice(i-3,i).every(x=>v<x.low) && a.slice(i+1,i+4).every(x=>v<=x.low))pts.push({p:v,i})}else if(a.slice(i-3,i).every(x=>v>x.high) && a.slice(i+1,i+4).every(x=>v>=x.high))pts.push({p:v,i})}
+ let zones=[];const tol=Math.max(volatility*.48,Math.max(...a.map(x=>x.close))*.0007);
+ for(const v of pts){let z=zones.find(z=>Math.abs(z.price-v.p)<=tol);if(z){z.price=(z.price*z.n+v.p)/(z.n+1);z.n++;z.last=v.i}else zones.push({price:v.p,n:1,last:v.i})}
+ return zones.sort((a,b)=>b.n-a.n||b.last-a.last)
+}
+function levelsFor(a,p,volatility){
+ // A support must remain BELOW the latest trade; a resistance must remain ABOVE.
+ // Historical pivot zones on the other side are broken/overhead references, NOT active levels.
+ if(!Number.isFinite(p)||p<=0) return {support:null,resistance:null,brokenSupport:null,brokenResistance:null,allSupports:[],allResistances:[]};
+ const lows=pivotLevels(a,'low',volatility),highs=pivotLevels(a,'high',volatility),eps=Math.max(p*.000008,0.012);
+ let sup=lows.filter(z=>z.price<p-eps).sort((x,y)=>y.price-x.price);
+ let res=highs.filter(z=>z.price>p+eps).sort((x,y)=>x.price-y.price);
+ const overhead=lows.filter(z=>z.price>=p+eps).sort((x,y)=>x.price-y.price);
+ const beneath=highs.filter(z=>z.price<=p-eps).sort((x,y)=>y.price-x.price);
+ // Recent extremes are displayed as unconfirmed only when they really are on the correct side.
+ if(!sup.length){const lo=Math.min(...a.slice(-65).map(x=>x.low));if(lo<p-eps)sup=[{price:lo,n:0,last:-1}]}
+ if(!res.length){const hi=Math.max(...a.slice(-65).map(x=>x.high));if(hi>p+eps)res=[{price:hi,n:0,last:-1}]}
+ const brokenSupport=overhead.find(z=>z.price-p<volatility*2.8)||null;
+ const brokenResistance=beneath.find(z=>p-z.price<volatility*2.8)||null;
+ return {support:sup[0]||null,resistance:res[0]||null,brokenSupport,brokenResistance,allSupports:sup,allResistances:res};
+}
+function closedTrend(a){if(a.length<55)return 'UNKNOWN';const closes=a.map(x=>x.close),fast=ema(closes,20),slow=ema(closes,50),cur=closes.at(-1);return fast>slow&&cur>fast?'UP':fast<slow&&cur<fast?'DOWN':'SIDEWAYS'}
+function parseMacroNumber(v){if(v===null||v===undefined)return NaN;const str=String(v).trim().replace(/,/g,'');if(!str)return NaN;let m=str.match(/^([+-]?[0-9]*\.?[0-9]+)\s*([KMB%]?)$/i);if(!m)return NaN;const n=+m[1],units=m[2].toUpperCase();return n*(units==='K'?1e3:units==='M'?1e6:units==='B'?1e9:1)}
+function goldNewsRelevant(title){return /cpi|pce|ppi|inflation|payroll|nonfarm|non-farm|unemployment|jobless|job openings|jolts|fomc|federal reserve|fed |interest rate|gdp|pmi|ISM|ADP|retail sales|consumer confidence|durable goods|employment|hourly earnings|job cuts|claims|powell|press conference/i.test(String(title));}
+function macroEventClass(title){const t=String(title).toLowerCase();if(/jobless claims|unemployment rate/.test(t))return 'inverse';if(/cpi|pce|ppi|inflation|non-farm|nonfarm|payrolls|employment change|job openings|jolts|funds rate|interest rate|federal funds/.test(t))return 'direct';return null}
+function newsIsFresh(){return newsFeedOk && newsCheckedAt>0 && now()-newsCheckedAt<=25*60*1000;}
+function tvManualDirection(){return ['strongbuy','buy'].includes(manualTvRating)?'UP':['strongsell','sell'].includes(manualTvRating)?'DOWN':'UNKNOWN';}
+function recentMacroBias(){
+ if(!newsIsFresh())return null;
+ const t=now();const eligible=feedEvents.filter(e=>{
+  const age=t-Date.parse(e.date);
+  return age>=20*60000&&age<=2*3600000&&macroEventClass(e.title)&&Number.isFinite(parseMacroNumber(e.actual))&&Number.isFinite(parseMacroNumber(e.forecast))&&e.actual!==''&&e.forecast!=='';
+ }).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+ if(!eligible.length)return null;
+ const e=eligible[0],a=parseMacroNumber(e.actual),f=parseMacroNumber(e.forecast);
+ if(a===f)return {event:e,direction:'NEUTRAL',delta:0};
+ const goldUp=macroEventClass(e.title)==='inverse' ? a>f : a<f;
+ return {event:e,direction:goldUp?'UP':'DOWN',delta:a-f};
+}
+function renderAutoMacro(){const x=$('autoMacro'),bias=recentMacroBias();if(!bias){x.className='notice';x.textContent='Auto news bias: حالیہ released Actual اور Forecast دونوں دستیاب نہیں؛ news-based Buy/Sell خودکار طور پر فعال نہیں۔';return}
+ x.className='notice '+(bias.direction==='UP'?'okay':bias.direction==='DOWN'?'warn':'');x.innerHTML='News hypothesis (third-party, cached / NOT official instant data): <b>'+esc(bias.event.title)+'</b> • Actual '+esc(bias.event.actual)+' / Forecast '+esc(bias.event.forecast)+'<br>Gold price-direction hypothesis: <b>'+esc(bias.direction)+'</b> • price breakout/retest confirmation still mandatory. No immediate execution.';
+}
+function majorEventBlock(){const t=now();let events=[...officialEvents,...feedEvents].filter(e=>(e.impact||'').toLowerCase()==='high'||!e.impact);let nearest=events.map(e=>({e,delta:(Date.parse(e.date)-t)/60000})).filter(x=>Number.isFinite(x.delta)&&x.delta<=30&&x.delta>=-20).sort((a,b)=>Math.abs(a.delta)-Math.abs(b.delta))[0];return nearest||null}
+function calculate(a,higher,p){
+ if(a.length<80||!Number.isFinite(p)||p<=0)return null;
+ const closes=a.map(x=>x.close),last=a.at(-1),prev=a.at(-2),volatility=atr(a),r=rsi(closes),e20=ema(closes,20),e50=ema(closes,50);
+ if(!Number.isFinite(volatility)||volatility<=0)return null;
+ const higherT=higher.length>60?closedTrend(higher):'UNKNOWN';
+ const lev=levelsFor(a,p,volatility),support=lev.support?.price??NaN,resistance=lev.resistance?.price??NaN;
+ const volumeRatio=last.vol/Math.max(.000001,average(a.slice(-21,-1).map(x=>x.vol)));
+ const trend=e20>e50&&last.close>e20?'UP':e20<e50&&last.close<e20?'DOWN':'SIDEWAYS';
+ const nearSupport=lev.support?.n>=2&&p>=support&&p-support<=volatility*.55;
+ const nearResistance=lev.resistance?.n>=2&&p<=resistance&&resistance-p<=volatility*.55;
+ const bullishRejection=last.close>last.open&&last.close>=last.low+(last.high-last.low)*.62&&last.low<=support+volatility*.34&&prev.close<=last.close;
+ const bearishRejection=last.close<last.open&&last.close<=last.high-(last.high-last.low)*.62&&last.high>=resistance-volatility*.34&&prev.close>=last.close;
+ // A break followed by a recent CLOSED-candle retest; old distant retests cannot trigger new entries.
+ let bullBreak=null,bearBreak=null;
+ for(let i=Math.max(26,a.length-12);i<a.length-2;i++){
+  const baseline=a.slice(i-24,i),oldH=Math.max(...baseline.map(x=>x.high)),oldL=Math.min(...baseline.map(x=>x.low)),avgV=average(baseline.map(x=>x.vol));
+  const tail=a.slice(Math.max(i+1,a.length-3));
+  if(a[i].close>oldH+volatility*.08&&a[i].vol>=avgV*1.1){
+   const retest=tail.some(x=>x.low<=oldH+volatility*.33&&x.close>=oldH+volatility*.04);
+   if(retest&&last.close>=oldH+volatility*.07&&p>=oldH&&p-oldH<=volatility*.72)bullBreak={level:oldH,i};
+  }
+  if(a[i].close<oldL-volatility*.08&&a[i].vol>=avgV*1.1){
+   const retest=tail.some(x=>x.high>=oldL-volatility*.33&&x.close<=oldL-volatility*.04);
+   if(retest&&last.close<=oldL-volatility*.07&&p<=oldL&&oldL-p<=volatility*.72)bearBreak={level:oldL,i};
+  }
+ }
+ let type='WAIT',setup='No confirmed setup',reason='Breakout/Retest یا Support/Resistance bounce کی مکمل تصدیق نہیں',entry=null,stop=null,tp1=null,tp2=null,score=0,rr=NaN;
+ const candidates=[];
+ if(bullBreak&&r<72&&Number.isFinite(resistance))candidates.push({type:'LONG',setup:'Bullish Breakout + Retest',entry:p,stop:bullBreak.level-volatility*.80,target1:resistance,pts:4});
+ if(nearSupport&&bullishRejection&&r>43&&r<72&&Number.isFinite(resistance))candidates.push({type:'LONG',setup:'Support Bounce',entry:p,stop:support-volatility*.75,target1:resistance,pts:3});
+ if(currentMode==='futures'){
+  if(bearBreak&&r>28&&Number.isFinite(support))candidates.push({type:'SHORT',setup:'Bearish Breakdown + Retest',entry:p,stop:bearBreak.level+volatility*.80,target1:support,pts:4});
+  if(nearResistance&&bearishRejection&&r>28&&r<63&&Number.isFinite(support))candidates.push({type:'SHORT',setup:'Resistance Rejection',entry:p,stop:resistance+volatility*.75,target1:support,pts:3});
+ }
+ let winner=null;
+ for(const c of candidates){
+  const distance=Math.abs(c.entry-c.stop),potential=c.type==='LONG'?c.target1-c.entry:c.entry-c.target1;
+  c.rr=distance>0?potential/distance:NaN;
+  const aligned=(c.type==='LONG'&&trend==='UP'&&higherT==='UP')||(c.type==='SHORT'&&trend==='DOWN'&&higherT==='DOWN');
+  const validSides=c.type==='LONG'?c.stop<c.entry&&c.target1>c.entry:c.stop>c.entry&&c.target1<c.entry;
+  if(aligned&&validSides&&Number.isFinite(c.rr)&&c.rr>=1.5&&volumeRatio>=1.0 && (!winner||c.pts>winner.pts))winner=c;
+ }
+ const blocker=majorEventBlock(),recentNews=recentMacroBias();
+ const newsConflict=Boolean(winner&&recentNews&&recentNews.direction!=='NEUTRAL'&&((winner.type==='LONG'&&recentNews.direction==='DOWN')||(winner.type==='SHORT'&&recentNews.direction==='UP')));
+ const tvDir=tvManualDirection(),tvConflict=Boolean(winner&&tvDir!=='UNKNOWN'&&((winner.type==='LONG'&&tvDir==='DOWN')||(winner.type==='SHORT'&&tvDir==='UP')));
+ if(!newsIsFresh())reason='US calendar unavailable or delayed — technical context only, NO CONFIRMED TRADE';
+ else if(blocker)reason='HIGH US news imminent/recent: '+blocker.e.title+' — trade pause';
+ else if(newsConflict)reason='Actual vs Forecast news context conflicts with technical setup — WAIT';
+ else if(tvConflict)reason='Manually selected TradingView rating conflicts with Binance technical setup — WAIT';
+ else if(winner){type=winner.type;setup=winner.setup;entry=winner.entry;stop=winner.stop;tp1=winner.target1;tp2=type==='LONG'?entry+(entry-stop)*2.3:entry-(stop-entry)*2.3;score=Math.min(90,45+winner.pts*7+(volumeRatio>=1.15?7:0));rr=winner.rr;reason='Closed-candle setup + 1H trend + Volume + Risk/Reward aligned. Not a guaranteed signal.'}
+ else if(candidates.length)reason='Possible setup, but 1H trend / volume / R:R >=1.5 not confirmed';
+ if(type!=='WAIT'){
+  const maxDrift=Math.max(.0005*p,volatility*.55);
+  if(Math.abs(p-last.close)>Math.max(maxDrift,volatility*1.15)){
+    type='WAIT';setup='Live price moved too far';reason='New live price diverged from last closed candle; wait for next confirmed candle';entry=stop=tp1=tp2=null;rr=NaN;score=0;
+  }
+ }
+ return {p,last,lev,r,e20,e50,volatility,volumeRatio,trend,higherT,type,setup,reason,entry,stop,tp1,tp2,score,blocker,recentNews,rr,candidates,newsConflict,tvConflict};
+}
+function setStatus(msg,cls=''){const x=$('connection');x.textContent=msg;x.className='badge '+cls;$('statusbar').textContent=msg+' • No account access • No auto trading • Unbacktested rules'}
+function writeData(){
+ if(!analysis)return;const a=analysis,realtime=quoteOrigin==='WS'&&now()-lastTradeAt<=12000;
+ // Always update levels based on latest tick (never classify above-price zone as support).
+ $('price').textContent=fmt(livePrice,2);
+ $('trend').textContent=a.trend==='UP'?'↑ UP':a.trend==='DOWN'?'↓ DOWN':'↔ SIDEWAYS';
+ $('trend').className='kpi '+(a.trend==='UP'?'green':a.trend==='DOWN'?'red':'gold');$('rsi').textContent='RSI (14): '+fmt(a.r,1);
+ $('support').textContent=fmt(a.lev.support?.price);$('resistance').textContent=fmt(a.lev.resistance?.price);
+ $('supportTouches').textContent=a.lev.support?(a.lev.support.n>=2?a.lev.support.n+' pivot confirmations':'Unconfirmed reference only'):'No support below live price';
+ $('resTouches').textContent=a.lev.resistance?(a.lev.resistance.n>=2?a.lev.resistance.n+' pivot confirmations':'Unconfirmed reference only'):'No resistance above live price';
+ const ls=[];if(a.lev.brokenSupport)ls.push('⚠️ Broken support / overhead: '+fmt(a.lev.brokenSupport.price));
+ if(a.lev.brokenResistance)ls.push('⚠️ Broken resistance / underneath: '+fmt(a.lev.brokenResistance.price));
+ if(!a.lev.support)ls.push('No verified support below current price');
+ if(!a.lev.resistance)ls.push('No verified resistance above current price');
+ $('levelAlert').textContent=ls.length?ls.join(' • '):'Active S/R: support below current price, resistance above • Levels are analytical, not orders';
+ $('levelAlert').className='notice '+(ls.length?'warn':'');
+ const watch=[];
+ if(realtime && Number.isFinite(livePrice)&&a.lev.resistance&&a.lev.resistance.price-livePrice<Math.max(a.volatility*4,livePrice*.003))watch.push('👀 Watch Long: '+fmt(a.lev.resistance.price)+' سے اوپر '+$('tf').value+' candle CLOSE + Retest + volume confirmation');
+ if(realtime&&Number.isFinite(livePrice)&&currentMode==='futures'&&a.lev.support&&livePrice-a.lev.support.price<Math.max(a.volatility*4,livePrice*.003))watch.push('👀 Watch Short: '+fmt(a.lev.support.price)+' سے نیچے '+$('tf').value+' candle CLOSE + Retest + volume confirmation');
+ $('watchPlan').textContent=watch.length?'Watch levels only — NOT executable entries: '+watch.join(' | '):'No confirmed or nearby watch level. WAIT.';
+ $('ema20').textContent=fmt(a.e20);$('ema50').textContent=fmt(a.e50);$('atr').textContent=fmt(a.volatility);$('volume').textContent=fmt(a.volumeRatio,2)+'x';$('higher').textContent=a.higherT;
+ $('closed').textContent=new Date(a.last.end).toLocaleString('en-GB',{timeZone:'Asia/Karachi',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+' PKT';
+ const blocked=!realtime||a.type==='WAIT',label=!realtime?'WAIT • STALE LIVE PRICE':a.type==='LONG'?'BUY / LONG SETUP':a.type==='SHORT'?'SELL / SHORT SETUP':'WAIT / NO TRADE';
+ $('signalKind').textContent=blocked?(a.setup||'No confirmed setup'):a.setup;
+ $('signal').textContent=label;$('signal').className='signal '+(blocked?'gold':a.type==='LONG'?'green':'red');
+ $('reason').textContent=!realtime?'No fresh Binance trade tick. Analysis-only until live WebSocket reconnects.':a.reason;
+ $('entry').textContent=blocked?'—':fmt(a.entry);$('stop').textContent=blocked?'—':fmt(a.stop);
+ $('tp1').textContent=blocked?'—':fmt(a.tp1);$('tp2').textContent=blocked?'—':fmt(a.tp2);
+ $('rr').textContent=blocked?'—':fmt(a.rr,2)+' : 1';$('score').textContent=blocked?'Not scored':a.score+'/100 (heuristic, not probability)';
+ $('reasons').innerHTML=[a.trend,a.higherT+' 1H',fmt(a.r,1)+' RSI',fmt(a.volumeRatio,2)+'x volume',newsIsFresh()?'Macro feed fetched':'⚠️ Macro stale',manualTvRating==='unread'?'TradingView not checked':'TV manually: '+manualTvRating].map(t=>'<span class="token">'+esc(t)+'</span>').join('');
+ $('quickSignal').textContent=blocked?(!realtime?'WAIT • LIVE PRICE STALE':'WAIT / NO TRADE'):a.type==='LONG'?'BUY / LONG':'SELL / SHORT';
+ $('quickSignal').className='signal '+(blocked?'gold':a.type==='LONG'?'green':'red');$('quickReason').textContent=!realtime?'Live WebSocket tick not verified':a.reason;
+ $('quickEntry').textContent=blocked?'—':fmt(a.entry);$('quickStop').textContent=blocked?'—':fmt(a.stop);$('quickTarget').textContent=blocked?'—':fmt(a.tp1);$('quickTarget2').textContent=blocked?'—':fmt(a.tp2);
+ $('tradeVerification').textContent='Binance candles + price • TradingView is a separate reference ('+(manualTvRating==='unread'?'not manually checked':manualTvRating)+') • US news is 3rd-party ~15m cached; never instant official verification.';
+ $('tvCompare').textContent=manualTvRating==='unread'?'TradingView reading is NOT programmatically connected. Use the embedded widget for independent checking.':a.tvConflict?'⚠️ TradingView manual rating opposes technical setup. WAIT.':'Manual TV reading: '+manualTvRating+' • No automatic extraction. Does not independently verify the setup.';
+ $('signalExplain').textContent='Levels based on last '+$('tf').value+' CLOSED candles; recalculated against live trade price. TV manual reading and delayed news cannot guarantee a trade.';
+ if(a.blocker){$('mainNotice').className='notice warn';$('mainNotice').textContent='⚠️ HIGH IMPACT NEWS: '+a.blocker.e.title+' • entry temporarily blocked.'}
+ else if(!newsIsFresh()){$('mainNotice').className='notice warn';$('mainNotice').textContent='⚠️ US news feed not refreshed within 25 minutes. Technical levels only; entry withheld.'}
+ else {$('mainNotice').className='notice';$('mainNotice').textContent='Analysis only. Possible losses including gap/slippage beyond stop loss. TradingView widget is a separate manual reference.'}
+ renderPosition();drawChart();
+}
+function floorStep(x,step){if(!(step>0))return x;const precision=String(step).includes('e-')?parseInt(String(step).split('e-')[1]):(String(step).split('.')[1]||'').length;return Number((Math.floor((x/step)+1e-9)*step).toFixed(Math.min(10,precision+2)))}
+function renderPosition(){const a=analysis,x=$('positionResult');if(!a||a.type==='WAIT'||!a.entry||quoteOrigin!=='WS'||now()-lastTradeAt>12000||!newsIsFresh()){x.className='notice';x.textContent='NO TRADE: تصدیق شدہ سیٹ اپ نہیں۔ فرضی سائز یا profit نہیں دکھایا جا رہا۔';return}
+ const risk=+$('risk').value,desired=+$('profit').value,margin=+$('margin').value,lev=currentMode==='futures'?+$('lev').value:1,fee=Math.max(0,+$('fee').value)/100,entry=a.entry,stop=a.stop,tp=a.tp1,dist=Math.abs(entry-stop);
+ const min=exchangeRules?.minQty||0,step=exchangeRules?.stepSize||0, minNotional=exchangeRules?.minNotional||0;
+ if(!exchangeRules){x.className='notice warn';x.textContent='Binance exchangeInfo نہیں آیا؛ minimum quantity verify ہونے تک سائز نہیں دیں گے۔';return}
+ if(!Number.isFinite(margin)||margin<=0||dist<=0){x.className='notice warn';x.textContent='Margin یا SL distance غلط ہے۔';return}
+ // fee for entry and exit included in max risk
+ const riskPerUnit=dist+(entry+stop)*fee,requestedQty=risk/riskPerUnit,budgetQty=margin*lev/entry,qty=floorStep(Math.min(requestedQty,budgetQty),step),gross=qty*(a.type==='LONG'?tp-entry:entry-tp),fees=qty*(entry+tp)*fee,net=gross-fees,estLoss=qty*riskPerUnit,reqMargin=qty*entry/lev;
+ if(qty<min||qty<=0||qty*entry<minNotional){x.className='notice warn';x.innerHTML='موجودہ margin اور $'+fmt(risk,0)+' risk پر minimum Binance quantity پوری نہیں ہوتی۔<br>Min quantity: <b class="ltr">'+fmt(min,6)+'</b> • Min notional: <b class="ltr">'+fmt(minNotional,2)+'</b> • Fee/steps اور margin دوبارہ چیک کریں۔';return}
+ const feasible=net>=desired&&net>0&&gross>0&&reqMargin<=margin&&estLoss<=risk*.99999+0.0001;
+ x.className='notice '+(feasible?'okay':'warn');x.innerHTML='<strong>Suggested quantity: <span class="ltr">'+fmt(qty,6)+' XAU/PAXG</span></strong><br>Position notional: <span class="ltr">$'+fmt(qty*entry)+'</span> • Estimated margin: <span class="ltr">$'+fmt(reqMargin)+'</span><br>Estimated stop loss incl. fees: <span class="ltr">−$'+fmt(estLoss)+'</span><br>Estimated TP1 net after fees: <span class="ltr">+$'+fmt(net)+'</span><br>Desired profit: <span class="ltr">$'+fmt(desired,0)+'</span> • '+(feasible?'Target meets selected goal (not guaranteed)':'Selected $ profit goal not met by this setup; do not force a bigger position');
+ if(lev>3)x.innerHTML+='<br>⚠️ Leverage liquidation risk: high. Margin loss can exceed planned stop after slippage.';
+}
+async function fetchRules(){exchangeRules=null;$('steps').textContent='Checking...';try{const o=await fallbackJSON('exchangeInfo?symbol='+selectedSymbol()),symbols=o.data.symbols||[],s=symbols.find(x=>x.symbol===selectedSymbol());if(!s)throw Error('Symbol not found');let f=s.filters?.find(z=>z.filterType==='LOT_SIZE');let l=s.filters?.find(z=>z.filterType==='MIN_NOTIONAL'||z.filterType==='NOTIONAL');exchangeRules={minQty:+(f?.minQty||0),stepSize:+(f?.stepSize||0),minNotional:+(l?.minNotional||l?.notional||0)};$('steps').textContent='Min '+fmt(exchangeRules.minQty,5)+' • Step '+fmt(exchangeRules.stepSize,5)}catch(e){$('steps').textContent='Not available • position disabled';exchangeRules=null}renderPosition()}
+async function refresh(){if(busy)return;busy=true;$('refresh').disabled=true;$('refresh').textContent='Loading…';if(now()-lastTradeAt>12000)setStatus('Connecting to Binance…');const mode=currentMode,tf=$('tf').value;
+ try{const path='klines?symbol='+selectedSymbol()+'&interval='+encodeURIComponent(tf)+'&limit=250';const [main,higher,price]=await Promise.all([fallbackJSON(path),fallbackJSON('klines?symbol='+selectedSymbol()+'&interval=1h&limit=130'),fallbackJSON('ticker/price?symbol='+selectedSymbol())]);if(mode!==currentMode||tf!==$('tf').value)return;
+ candles=trimClosed(main.data);let hl=trimClosed(higher.data);window._higherCache=hl;const restPrice=+price.data.price;if(!Number.isFinite(restPrice)||candles.length<80)throw Error('Incomplete market data / stale exchange data');
+ if(now()-lastTradeAt>12000)recordTradePrice(restPrice,'REST');
+ const newest=candles.at(-1);const tfms=({ '5m':300000,'15m':900000,'1h':3600000,'4h':14400000})[tf];if(now()-newest.end>Math.max(3*tfms,60*60*1000))throw Error('Market data is stale • possibly closed or feed blocked');
+ analysis=calculate(candles,hl,livePrice);if(!analysis)throw Error('Not enough candle history');lastSuccess=now();if(quoteOrigin==='REST')$('priceSrc').textContent='REST '+main.host+' (not tick feed)';$('updated').textContent='Updated: '+new Date(lastSuccess).toLocaleTimeString('en-GB',{timeZone:'Asia/Karachi'})+' PKT';$('chartTF').textContent=tf+' • '+candles.length+' closed candles';writeData();drawQuote();
+ }catch(e){analysis=null;lastSuccess=0;setStatus('ANALYSIS UNAVAILABLE • '+e.message,'red');$('signal').textContent='NO LIVE ANALYSIS — NO TRADE';$('signal').className='signal red';$('reason').textContent='Live Binance candles/price unavailable. '+e.message;$('quickSignal').textContent='WAIT • DATA ERROR';$('quickSignal').className='signal red';$('quickReason').textContent=e.message;$('quickEntry').textContent=$('quickStop').textContent=$('quickTarget').textContent=$('quickTarget2').textContent='—';$('mainNotice').className='notice warn';$('mainNotice').textContent='لائیو ڈیٹا دستیاب نہیں۔ پرانی قیمت یا فرضی سگنل پر ٹریڈ نہ کریں۔ Error: '+e.message;$('entry').textContent=$('stop').textContent=$('tp1').textContent=$('tp2').textContent='—';renderPosition();drawChart();
+ }finally{busy=false;$('refresh').disabled=false;$('refresh').textContent='↻ Live Data Refresh'}
+}
+function drawChart(){const cv=$('chart'),r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),w=r.width||400,h=r.height||280;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);const g=cv.getContext('2d');g.scale(dpr,dpr);g.clearRect(0,0,w,h);g.fillStyle='#0b1423';g.fillRect(0,0,w,h);if(!candles.length||!analysis){g.fillStyle='#9caec2';g.font='13px system-ui';g.textAlign='center';g.fillText('Live candles unavailable',w/2,h/2);return}let data=candles.slice(-65);const a=analysis;const lines=[a.lev.support?.price,a.lev.resistance?.price,a.entry,a.stop,a.tp1].filter(Number.isFinite),prices=data.flatMap(x=>[x.high,x.low]).concat(lines),min=Math.min(...prices),max=Math.max(...prices),pad=Math.max((max-min)*.10,a.volatility*.30),lo=min-pad,hi=max+pad;const right=68,left=8,top=16,bottom=23,plotW=w-left-right,plotH=h-top-bottom;const y=p=>top+(hi-p)/(hi-lo)*plotH;const x=i=>left+(i+.5)/data.length*plotW;g.strokeStyle='#243449';g.lineWidth=1;g.font='10px system-ui';g.fillStyle='#90a3b7';g.textAlign='right';for(let j=0;j<6;j++){const p=hi-j*(hi-lo)/5,yy=y(p);g.beginPath();g.moveTo(left,yy);g.lineTo(w-right+4,yy);g.stroke();g.fillText(fmt(p),w-3,yy+4)}
+for(let i=0;i<data.length;i++){const c=data[i],xx=x(i),up=c.close>=c.open,color=up?'#45d39a':'#ff7a89';g.strokeStyle=color;g.fillStyle=color;g.lineWidth=1;g.beginPath();g.moveTo(xx,y(c.high));g.lineTo(xx,y(c.low));g.stroke();const bw=Math.max(2,plotW/data.length*.66),t=y(Math.max(c.open,c.close)),bt=y(Math.min(c.open,c.close));g.fillRect(xx-bw/2,t,bw,Math.max(bt-t,1.6))}
+const drawLine=(v,color,label,dash)=>{if(v===null||v===undefined||!Number.isFinite(v))return;let yy=y(v);g.save();g.setLineDash(dash?[5,4]:[]);g.strokeStyle=color;g.lineWidth=1.6;g.beginPath();g.moveTo(left,yy);g.lineTo(w-right+3,yy);g.stroke();g.restore();g.fillStyle=color;g.font='bold 10px system-ui';g.textAlign='left';g.fillText(label,w-right+6,yy-5)};
+drawLine(a.lev.support?.price,'#45d39a','SUP',true);drawLine(a.lev.resistance?.price,'#ff7a89','RES',true);if(a.type!=='WAIT'&&quoteOrigin==='WS'&&now()-lastTradeAt<=12000){drawLine(a.entry,'#f8bd51','ENTRY');drawLine(a.stop,'#f4586a','SL');drawLine(a.tp1,'#70b8ff','TP1')}
+const marks=[0,Math.floor(data.length/3),Math.floor(data.length*2/3),data.length-1];g.fillStyle='#829ab0';g.textAlign='center';g.font='10px system-ui';for(const i of marks){g.fillText(new Date(data[i].end).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Karachi'}),x(i),h-5)}
+}
+function eventLocal(iso){return new Date(iso).toLocaleString('en-GB',{timeZone:'Asia/Karachi',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+' PKT'}
+function renderEvents(){let pool=[...feedEvents].sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));pool=pool.filter(e=>Date.parse(e.date)>now()-2*24*3600000);const seen=new Set();pool=pool.filter(e=>{const key=e.title.toLowerCase().replace(/\W/g,'').slice(0,8)+e.date.slice(0,10);if(seen.has(key))return false;seen.add(key);return true});if(!pool.length){$('eventList').textContent='No reliable dates loaded. Use official BLS / BEA / Fed links and do not trade news without confirmation.';return}
+ $('eventList').innerHTML=pool.slice(0,20).map(e=>'<div class="event"><div class="row"><span class="event-title">'+esc(e.title)+'</span><span class="event-pill">'+esc(e.impact||'High')+'</span></div><div class="event-meta">'+esc(eventLocal(e.date))+' • '+esc(e.source||'Third-party feed')+'</div>'+(e.actual||e.forecast?'<div class="event-meta">Actual: '+esc(e.actual||'—')+' • Forecast: '+esc(e.forecast||'—')+' • Previous: '+esc(e.previous||'—')+'</div>':'')+'</div>').join('');renderAutoMacro()}
+async function loadWeeklyFeed(){
+ const b=$('loadCalendar');b.disabled=true;b.textContent='Checking sources…';
+ try{
+  let events=null, provider='', fetchedAt=new Date();
+  try{
+   const r=await timedFetch('https://showmytrades.com/api/public/calendar/v1?currency=USD&impact=high,medium&days=7',8000);
+   if(!r||!Array.isArray(r.events))throw Error('No events property');
+   events=r.events.filter(x=>x.currency==='USD'&&['high','medium'].includes(String(x.impact).toLowerCase())).map(x=>({title:x.title||'US report',date:x.time||new Date(x.ts*1000).toISOString(),source:'ShowMyTrades (third-party, 15-min cache)',impact:x.impact,actual:x.actual||'',forecast:x.forecast||'',previous:x.previous||'',status:x.status||'scheduled',confidence:x.confidence||'unknown'}));
+   provider='ShowMyTrades (cached ~15 min)';
+  }catch(error){
+   try{
+    const r=await timedFetch('https://nfs.faireconomy.media/ff_calendar_thisweek.json',6500);
+    if(!Array.isArray(r))throw Error('unexpected weekly feed');
+    events=r.filter(x=>x.country==='USD'&&['high','medium'].includes(String(x.impact).toLowerCase())).map(x=>({title:x.title||'US report',date:x.date,source:'Forex Factory weekly (third-party)',impact:x.impact,actual:x.actual||'',forecast:x.forecast||'',previous:x.previous||''}));
+    provider='Forex Factory weekly fallback (may lack actual)';
+   }catch(e){
+    const r=await timedFetch('./us_events.json',3500);
+    if(!Array.isArray(r.events))throw Error('No online calendar available');
+    events=r.events.map(x=>({title:x.title,date:x.date,source:'Repository calendar sync (third party)',impact:x.impact,actual:x.actual||'',forecast:x.forecast||'',previous:x.previous||''}));
+    provider='Repo fallback • generated '+(r.generated_at||'unknown');
+   }
+  }
+  feedEvents=events.filter(x=>Number.isFinite(Date.parse(x.date))&&goldNewsRelevant(x.title));
+  newsFeedOk=true;newsCheckedAt=now();newsProvider=provider;
+  $('feedStatus').textContent='Calendar: '+provider+' • '+feedEvents.length+' US events • fetched '+fetchedAt.toLocaleTimeString('en-GB',{timeZone:'Asia/Karachi'})+' PKT. Data may be cached/delayed; not an official instant-release source. Confirm critical actuals with BLS/BEA/Fed.';
+  $('macroBadge').textContent='3rd-party calendar • ~15m cache';
+  renderEvents();
+  if(analysis&&candles.length){analysis=calculate(candles,window._higherCache||[],livePrice||analysis.p);writeData()}
+ }catch(e){
+  feedEvents=[];newsCheckedAt=0;newsFeedOk=false;newsProvider='';$('feedStatus').textContent='Calendar feed unavailable. Built-in schedule is not a live verified result. '+e.message;
+  $('macroBadge').textContent='UNAVAILABLE • no news confirmation';renderEvents();if(analysis&&candles.length){analysis=calculate(candles,window._higherCache||[],livePrice||analysis.p);writeData()}
+ }finally{b.disabled=false;b.textContent='↻ Refresh US Data'}
+}
+function assessMacro(){const f=$('forecast').value.trim(),a=$('actual').value.trim(),x=$('macroResult');if(f===''||a===''||!Number.isFinite(+f)||!Number.isFinite(+a)){x.className='notice warn';x.textContent='Forecast اور Actual دونوں نمبرز درج کریں۔';return}const forecast=+f,actual=+a,delta=actual-forecast,kind=$('reportType').value,highBullish=(kind==='CLAIMS'||kind==='UNEMP'),goldBias=(delta===0?'NEUTRAL':(highBullish?delta>0:delta<0)?'POSSIBLE GOLD-UP':'POSSIBLE GOLD-DOWN');x.className='notice '+(delta===0?'':goldBias.endsWith('UP')?'okay':'warn');x.innerHTML='Surprise (Actual − Forecast): <strong class="ltr">'+fmt(delta,3)+'</strong><br>Directional context: <strong>'+goldBias+'</strong><br><small>سادہ تشریح: stronger USD/yields often فشار on gold; response can reverse. Fed statements, revisions and existing pricing matter. News alone کبھی buy/sell order نہیں۔ News release کے فوراً بعد کم از کم 20 منٹ wait اور price confirmation چاہیے۔</small>'}
+$('refresh').onclick=refresh;$('loadCalendar').onclick=loadWeeklyFeed;$('assess').onclick=assessMacro;
+$('market').onchange=async()=>{stopStream();currentMode=$('market').value;manualTvRating='unread';$('tvManual').value='unread';$('quickSignal').textContent='WAIT • RELOADING';$('quickEntry').textContent=$('quickStop').textContent=$('quickTarget').textContent=$('quickTarget2').textContent='—';$('tvFutures').classList.toggle('hide',currentMode!=='futures');$('tvSpot').classList.toggle('hide',currentMode!=='spot');lastTradeAt=0;lastMarkAt=0;markPrice=null;change24h=null;priceLastPainted=null;quoteOrigin='NONE';$('price').textContent='—';startStream();$('lev').disabled=currentMode==='spot';$('lev').value=currentMode==='spot'?'1':'2';$('fee').value=currentMode==='spot'?'0.10':'0.05';candles=[];analysis=null;livePrice=null;drawChart();await Promise.all([fetchRules(),refresh()])};
+$('tf').onchange=refresh;$('tvManual').onchange=()=>{manualTvRating=$('tvManual').value;if(analysis&&candles.length){analysis=calculate(candles,window._higherCache||[],livePrice||analysis.p);writeData()}};['risk','profit','margin','lev','fee'].forEach(id=>$(id).addEventListener('input',renderPosition));
+window.addEventListener('resize',drawChart);renderEvents();drawChart();startStream();refresh();fetchRules();loadWeeklyFeed();drawQuote();
+setInterval(()=>{if(document.visibilityState==='visible')refresh()},45000);
+setInterval(()=>{if(document.visibilityState==='visible'&&navigator.onLine)loadWeeklyFeed()},15*60*1000);
+setInterval(()=>{
+ if(document.visibilityState==='hidden')return;
+ if(marketSocket && socketOpenedAt && now()-Math.max(lastSocketPacketAt,socketOpenedAt)>25000){try{marketSocket.close()}catch(_){}}
+ if(analysis&&candles.length>=80&&quoteOrigin==='WS'&&now()-lastTradeAt<=12000&&now()-lastAnalysisRefreshAt>=4000){lastAnalysisRefreshAt=now();analysis=calculate(candles,window._higherCache||[],livePrice);writeData();}
+ const wd=new Date().getUTCDay();$('marketNotice').textContent=(wd===0||wd===6)?'Weekend: underlying spot gold reference market may be closed. Binance XAUUSDT futures may continue 24/7; liquidity/spreads can differ.':'Live Binance perpetual trades separately from underlying spot market hours.';
+ drawQuote();
+},1000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){stopStream();setStatus('PAUSED • background','gold')}else{startStream();refresh();drawQuote()}});
+window.addEventListener('online',()=>{startStream();refresh()});window.addEventListener('offline',()=>{stopStream();drawQuote()});
+
+// A browser cannot guarantee continuous scanning while minimized or screen locked.
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
