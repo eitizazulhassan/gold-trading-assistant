@@ -1,5 +1,5 @@
 // Cache only the app shell. Market/news responses are NEVER cached as valid live data.
-const CACHE='gold-pro-v1-4-20261201';
+const CACHE='gold-pro-v1-5-20261201';
 const ASSETS=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
