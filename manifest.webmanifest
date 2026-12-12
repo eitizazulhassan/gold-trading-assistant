@@ -1,11 +1,11 @@
 {
-  "name": "Gold Trading Assistant PRO V1.3 Stable",
-  "short_name": "Gold PRO V1.3",
-  "description": "Binance gold real-time technical scanner, trading plan, delayed US news, TradingView visual reference",
+  "name": "Gold Trading Assistant V2",
+  "short_name": "Gold V2",
+  "description": "Gold futures and spot technical signals, risk planner and signal journal",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#080f1c",
-  "theme_color": "#0a1020",
+  "theme_color": "#080f1c",
   "icons": [
     {
       "src": "icon-192.png",
