@@ -209,7 +209,7 @@ $('dls').innerHTML=l.filter(o=>o.st==='C'||o.st==='X').slice(-15).reverse().map(
 dShow();
 
 /* ---- Advanced AI decision layer: transparent ensemble, not ML probability ---- */
-let workerSession={url:'',token:''},lastAI=null;
+let workerSession={url:'',token:''},lastAI=null,workerMode='unknown';
 function aiAssess(){
  if(A.length<205||HH.length<55||!an||!(px>0))return null;
  const c=A.at(-1),cl=A.map(x=>x.c),e20=emaA(cl,20).at(-1),e50=emaA(cl,50).at(-1),e200=emaA(cl,200).at(-1),r=rsiA(A).at(-1),atr=atrA(A),v=atr.at(-1),hcl=HH.map(x=>x.c),h20=emaA(hcl,20).at(-1),h50=emaA(hcl,50).at(-1),hpx=hcl.at(-1);
@@ -255,7 +255,7 @@ function drawAI(){
 }
 function saveWorkerConfig(){workerSession.url=$('workerUrl').value.trim().replace(/\/$/,'');workerSession.token=$('workerToken').value.trim();$('workerStatus').textContent=workerSession.url&&workerSession.token?'Worker settings held in memory for this session.':'Enter both Worker URL and access token.'}
 async function workerRequest(path,body){if(!workerSession.url||!workerSession.token)saveWorkerConfig();if(!workerSession.url||!workerSession.token)throw Error('Worker URL اور access token درج کریں');const r=await fetch(workerSession.url+path,{method:body?'POST':'GET',headers:{'Authorization':'Bearer '+workerSession.token,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store'});const d=await r.json().catch(()=>({error:'Invalid Worker response'}));if(!r.ok||d.ok===false)throw Error(d.error||('HTTP '+r.status));return d}
-async function testWorker(){try{saveWorkerConfig();const d=await workerRequest('/health');$('workerStatus').textContent='✅ Secure Worker connected. Binance key configured: '+(d.binanceConfigured?'yes':'no')+'. Live order readiness: '+(d.ready?'ready':'not ready');}catch(e){$('workerStatus').textContent='❌ '+e.message}}
+async function testWorker(){try{saveWorkerConfig();const d=await workerRequest('/health');workerMode=d.mode||'unknown';$('workerStatus').textContent='✅ Secure Worker connected • Mode: '+workerMode+' • Binance key: '+(d.binanceConfigured?'configured':'missing')+' • Ready: '+(d.ready?'yes':'no');}catch(e){workerMode='unknown';$('workerStatus').textContent='❌ '+e.message}}
 async function sendLiveOrder(){
  if(mk_()!=='futures'){alert('Live execution currently supports XAUUSDT Futures only. Spot is disabled.');return}
  const a=an,ai=lastAI;if(!a||!ai||!ai.approved||a.type==='WAIT'){alert('AI quality filters have not approved the current signal. No live order.');return}
@@ -263,8 +263,8 @@ async function sendLiveOrder(){
  const side=a.type==='LONG'?'BUY':'SELL',risk=q.loss,notional=q.q*a.entry;
  const summary=['LIVE BINANCE FUTURES ORDER',side+' XAUUSDT','Quantity: '+q.q,'Reference entry: '+f2(a.entry),'Stop: '+f2(a.stop),'Take profit: '+f2(a.tp1),'Estimated risk incl. fees: $'+f2(risk),'Notional: $'+f2(notional),'This sends a real market order. Continue?'].join('\\n');
  if(!confirm(summary))return;
- $('liveResult').textContent='Submitting protected live order…';
- try{const d=await workerRequest('/order',{symbol:'XAUUSDT',side,quantity:q.q,entry:a.entry,stopPrice:a.stop,takeProfitPrice:a.tp1,leverage:+$('lv').value,riskUsd:risk});$('liveResult').textContent='Order submitted: '+(d.message||'')+' • Entry '+(d.entryOrderId||'')+' • SL '+(d.stopOrderId||'')+' • TP '+(d.takeProfitOrderId||'');}
+ $('liveResult').textContent='Checking Worker mode and account safeguards…';
+ try{const health=await workerRequest('/health');workerMode=health.mode||'unknown';if(!health.ready)throw Error('Worker is not ready or Binance secrets are missing');if(workerMode!=='testnet'&&!confirm('WARNING: Worker is connected to REAL BINANCE, not Testnet. This order uses real funds. Confirm again to proceed.'))return;$('workerStatus').textContent='Connected • Mode: '+workerMode+' • Ready';$('liveResult').textContent='Submitting protected order…';const d=await workerRequest('/order',{symbol:'XAUUSDT',side,quantity:q.q,entry:a.entry,stopPrice:a.stop,takeProfitPrice:a.tp1,leverage:+$('lv').value,riskUsd:risk});$('liveResult').textContent='Order submitted: '+(d.message||'')+' • Entry '+(d.entryOrderId||'')+' • SL '+(d.stopOrderId||'')+' • TP '+(d.takeProfitOrderId||'');}
  catch(e){$('liveResult').textContent='Live order not confirmed: '+e.message}
 }
 async function boot(){mk=mk_();stream();A=[];HH=[];an=null;px=null;pxT=0;pxO='';await Promise.all([loadRules(),refresh()])}
