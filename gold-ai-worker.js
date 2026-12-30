@@ -70,7 +70,10 @@ export default {
   const maxRisk=Number(env.MAX_RISK_USD||10),maxNotional=Number(env.MAX_NOTIONAL_USD||500);
   if(risk>maxRisk)return json({ok:false,error:"Risk exceeds Worker MAX_RISK_USD ($"+maxRisk+")"},400,headers);
   try{
-   const [markData,rules]=await Promise.all([binance(env,"/fapi/v1/premiumIndex",{symbol},"GET"),symbolRules(env)]);
+   const [markData,rules,positions,openOrders,mode]=await Promise.all([binance(env,"/fapi/v1/premiumIndex",{symbol},"GET"),symbolRules(env),binance(env,"/fapi/v2/positionRisk",{symbol},"GET"),binance(env,"/fapi/v1/openOrders",{symbol},"GET"),binance(env,"/fapi/v1/positionSide/dual",{},"GET")]);
+   if(mode.dualSidePosition===true||mode.dualSidePosition==="true")return json({ok:false,error:"Binance account is in Hedge Mode. Switch to One-way Mode before using this Worker."},409,headers);
+   if(Array.isArray(positions)&&positions.some(p=>p.symbol===symbol&&Math.abs(Number(p.positionAmt||0))>0))return json({ok:false,error:"An XAUUSDT position is already open. Close it before sending another order."},409,headers);
+   if(Array.isArray(openOrders)&&openOrders.length)return json({ok:false,error:"Existing XAUUSDT open orders detected. Cancel or review them before sending another order."},409,headers);
    const mark=Number(markData.markPrice),drift=Math.abs(mark-ref)/ref*100,maxDrift=Number(env.MAX_ENTRY_DRIFT_PCT||0.25);
    if(!(mark>0)||drift>maxDrift)return json({ok:false,error:"Price moved "+drift.toFixed(3)+"% from signal; max allowed is "+maxDrift+"%. No order placed."},409,headers);
    qty=quantize(qty,rules.step,false);
@@ -93,7 +96,8 @@ export default {
     takeProfitOrder=await binance(env,"/fapi/v1/order",{symbol,side:exitSide,type:"TAKE_PROFIT_MARKET",stopPrice:fmt(tp,rules.tick),quantity:fmt(filled,rules.step),reduceOnly:"true",workingType:"MARK_PRICE",priceProtect:"TRUE"});
    }catch(protectionError){
     let closeResult="close attempt failed";
-    try{await binance(env,"/fapi/v1/order",{symbol,side:exitSide,type:"MARKET",quantity:filled,reduceOnly:"true",newOrderRespType:"RESULT"});closeResult="entry close submitted";}
+    if(stopOrder?.orderId){try{await binance(env,"/fapi/v1/order",{symbol,orderId:stopOrder.orderId},"DELETE")}catch(cancelError){closeResult="stop cancellation failed: "+cancelError.message}}
+    try{await binance(env,"/fapi/v1/order",{symbol,side:exitSide,type:"MARKET",quantity:fmt(filled,rules.step),reduceOnly:"true",newOrderRespType:"RESULT"});closeResult="entry close submitted";}
     catch(closeError){closeResult="URGENT: unable to place protection or close position: "+closeError.message}
     return json({ok:false,error:"Protective order placement failed. "+protectionError.message+". "+closeResult,entryOrderId:entryOrder.orderId},502,headers);
    }
