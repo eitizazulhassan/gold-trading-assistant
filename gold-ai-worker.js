@@ -26,6 +26,19 @@ async function binance(env,path,params={},method="POST"){
  if(!response.ok)throw new Error("Binance "+response.status+": "+(data.msg||JSON.stringify(data)));
  return data;
 }
+async function symbolRules(env){
+ const rawBase=env.BINANCE_BASE_URL||"https://fapi.binance.com",base=rawBase.endsWith("/")?rawBase.slice(0,-1):rawBase;
+ const r=await fetch(base+"/fapi/v1/exchangeInfo?symbol=XAUUSDT");
+ if(!r.ok)throw new Error("Unable to load XAUUSDT exchange filters");
+ const data=await r.json(),s=(data.symbols||[]).find(x=>x.symbol==="XAUUSDT");
+ if(!s)throw new Error("XAUUSDT is not available on this Futures endpoint");
+ const lot=(s.filters||[]).find(x=>x.filterType==="LOT_SIZE"),price=(s.filters||[]).find(x=>x.filterType==="PRICE_FILTER"),notional=(s.filters||[]).find(x=>x.filterType==="MIN_NOTIONAL"||x.filterType==="NOTIONAL");
+ if(!lot||!price)throw new Error("Binance symbol filters are incomplete");
+ return{step:Number(lot.stepSize),minQty:Number(lot.minQty),tick:Number(price.tickSize),minNotional:Number(notional?.notional||notional?.minNotional||0)};
+}
+function decimals(step){const s=String(step);return s.includes(".")?s.split(".")[1].length:0}
+function quantize(value,step,up=false){const n=value/step;return (up?Math.ceil(n-1e-10):Math.floor(n+1e-10))*step}
+function fmt(value,step){return value.toFixed(Math.min(12,decimals(step)))}
 function authorized(request,env){
  const token=env.BOT_ACCESS_TOKEN;
  return !!token&&request.headers.get("Authorization")==="Bearer "+token;
@@ -50,26 +63,34 @@ export default {
   if(!["BUY","SELL"].includes(side))return json({ok:false,error:"Invalid side"},400,headers);
   const nums=[quantity,entry,stopPrice,takeProfitPrice,leverage,riskUsd].map(Number);
   if(nums.some(x=>!Number.isFinite(x)||x<=0))return json({ok:false,error:"All order values must be positive numbers"},400,headers);
-  const [qty,ref,sl,tp,lev,risk]=nums;
+  let [qty,ref,sl,tp,lev,risk]=nums;
   if(!Number.isInteger(lev)||lev<1||lev>5)return json({ok:false,error:"Leverage limited to 1x–5x by this Worker"},400,headers);
   const valid=side==="BUY"?(sl<ref&&tp>ref):(sl>ref&&tp<ref);
   if(!valid)return json({ok:false,error:"Stop-loss / take-profit are on the wrong side of the reference entry"},400,headers);
   const maxRisk=Number(env.MAX_RISK_USD||10),maxNotional=Number(env.MAX_NOTIONAL_USD||500);
   if(risk>maxRisk)return json({ok:false,error:"Risk exceeds Worker MAX_RISK_USD ($"+maxRisk+")"},400,headers);
-  if(qty*ref>maxNotional)return json({ok:false,error:"Notional exceeds Worker MAX_NOTIONAL_USD ($"+maxNotional+")"},400,headers);
   try{
-   const markData=await binance(env,"/fapi/v1/premiumIndex",{symbol},"GET");
+   const [markData,rules]=await Promise.all([binance(env,"/fapi/v1/premiumIndex",{symbol},"GET"),symbolRules(env)]);
    const mark=Number(markData.markPrice),drift=Math.abs(mark-ref)/ref*100,maxDrift=Number(env.MAX_ENTRY_DRIFT_PCT||0.25);
    if(!(mark>0)||drift>maxDrift)return json({ok:false,error:"Price moved "+drift.toFixed(3)+"% from signal; max allowed is "+maxDrift+"%. No order placed."},409,headers);
+   qty=quantize(qty,rules.step,false);
+   sl=quantize(sl,rules.tick,side==="SELL");
+   tp=quantize(tp,rules.tick,side==="BUY");
+   const actualRisk=qty*Math.abs(mark-sl),notional=qty*mark;
+   if(qty<rules.minQty||qty<=0)return json({ok:false,error:"Quantity is below Binance minimum after step-size rounding"},400,headers);
+   if(notional<rules.minNotional)return json({ok:false,error:"Order is below Binance minimum notional"},400,headers);
+   if(actualRisk>maxRisk)return json({ok:false,error:"Rounded order risk exceeds Worker MAX_RISK_USD ($"+maxRisk+")"},400,headers);
+   if(notional>maxNotional)return json({ok:false,error:"Rounded notional exceeds Worker MAX_NOTIONAL_USD ($"+maxNotional+")"},400,headers);
+   if(side==="BUY"?(sl>=mark||tp<=mark):(sl<=mark||tp>=mark))return json({ok:false,error:"Protective prices are no longer on the correct side of mark price"},409,headers);
    await binance(env,"/fapi/v1/leverage",{symbol,leverage:lev});
-   const entryOrder=await binance(env,"/fapi/v1/order",{symbol,side,type:"MARKET",quantity:qty,newOrderRespType:"RESULT"});
+   const entryOrder=await binance(env,"/fapi/v1/order",{symbol,side,type:"MARKET",quantity:fmt(qty,rules.step),newOrderRespType:"RESULT"});
    const filled=Number(entryOrder.executedQty||entryOrder.origQty||0);
    if(!(filled>0))throw new Error("Entry order returned no executed quantity");
    const exitSide=side==="BUY"?"SELL":"BUY";
    let stopOrder,takeProfitOrder;
    try{
-    stopOrder=await binance(env,"/fapi/v1/order",{symbol,side:exitSide,type:"STOP_MARKET",stopPrice:sl,quantity:filled,reduceOnly:"true",workingType:"MARK_PRICE",priceProtect:"TRUE"});
-    takeProfitOrder=await binance(env,"/fapi/v1/order",{symbol,side:exitSide,type:"TAKE_PROFIT_MARKET",stopPrice:tp,quantity:filled,reduceOnly:"true",workingType:"MARK_PRICE",priceProtect:"TRUE"});
+    stopOrder=await binance(env,"/fapi/v1/order",{symbol,side:exitSide,type:"STOP_MARKET",stopPrice:fmt(sl,rules.tick),quantity:fmt(filled,rules.step),reduceOnly:"true",workingType:"MARK_PRICE",priceProtect:"TRUE"});
+    takeProfitOrder=await binance(env,"/fapi/v1/order",{symbol,side:exitSide,type:"TAKE_PROFIT_MARKET",stopPrice:fmt(tp,rules.tick),quantity:fmt(filled,rules.step),reduceOnly:"true",workingType:"MARK_PRICE",priceProtect:"TRUE"});
    }catch(protectionError){
     let closeResult="close attempt failed";
     try{await binance(env,"/fapi/v1/order",{symbol,side:exitSide,type:"MARKET",quantity:filled,reduceOnly:"true",newOrderRespType:"RESULT"});closeResult="entry close submitted";}
