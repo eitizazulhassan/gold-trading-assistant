@@ -261,24 +261,12 @@ async function sendLiveOrder(){
  const a=an,ai=lastAI;if(!a||!ai||!ai.approved||a.type==='WAIT'){alert('AI quality filters have not approved the current signal. No live order.');return}
  const q=qtyFor(a.entry,a.stop);if(!q||!q.q){alert('Valid Binance quantity / risk sizing is unavailable.');return}
  const side=a.type==='LONG'?'BUY':'SELL',risk=q.loss,notional=q.q*a.entry;
- if(!confirm('LIVE BINANCE FUTURES ORDER\n\n'+side+' XAUUSDT\nQuantity: '+q.q+'\nReference entry: '+f2(a.entry)+'\nStop: '+f2(a.stop)+'\nTake profit: '+f2(a.tp1)+'\nEstimated risk incl. fees: stream();A=[];HH=[];an=null;px=null;pxT=0;pxO='';await Promise.all([loadRules(),refresh()])}
-$('mk').onchange=()=>{$('lv').disabled=mk_()==='spot';$('fe').value=mk_()==='spot'?'0.12':'0.07';boot()};$('tf').onchange=refresh;$('rr').onchange=()=>{an=calc(A,HH,px);paint()};$('ss').onchange=$('rr').onchange;$('em').onchange=()=>{if(an)paint()};['rk','mg','lv','fe'].forEach(i=>$(i).addEventListener('input',()=>{pos(an&&an.type!=='WAIT'?an:null);drawLog()}));
-addEventListener('resize',chart);document.addEventListener('visibilitychange',()=>{if(document.hidden){wsG++;if(ws){try{ws.close()}catch{}}}else{stream();refresh()}});addEventListener('online',()=>{stream();refresh()});
-setInterval(()=>{if(!document.hidden)refresh()},30000);setInterval(()=>{if(document.hidden)return;if(A.length&&px){an=calc(A,HH,px);paint()}},5000);setInterval(()=>{if(!document.hidden)loadNews()},9e5);
-drawLog();loadNews();boot();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
-+f2(risk)+'\nNotional: stream();A=[];HH=[];an=null;px=null;pxT=0;pxO='';await Promise.all([loadRules(),refresh()])}
-$('mk').onchange=()=>{$('lv').disabled=mk_()==='spot';$('fe').value=mk_()==='spot'?'0.12':'0.07';boot()};$('tf').onchange=refresh;$('rr').onchange=()=>{an=calc(A,HH,px);paint()};$('ss').onchange=$('rr').onchange;$('em').onchange=()=>{if(an)paint()};['rk','mg','lv','fe'].forEach(i=>$(i).addEventListener('input',()=>{pos(an&&an.type!=='WAIT'?an:null);drawLog()}));
-addEventListener('resize',chart);document.addEventListener('visibilitychange',()=>{if(document.hidden){wsG++;if(ws){try{ws.close()}catch{}}}else{stream();refresh()}});addEventListener('online',()=>{stream();refresh()});
-setInterval(()=>{if(!document.hidden)refresh()},30000);setInterval(()=>{if(document.hidden)return;if(A.length&&px){an=calc(A,HH,px);paint()}},5000);setInterval(()=>{if(!document.hidden)loadNews()},9e5);
-drawLog();loadNews();boot();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
-+f2(notional)+'\n\nThis sends a real market order. Continue?'))return;
+ const summary=['LIVE BINANCE FUTURES ORDER',side+' XAUUSDT','Quantity: '+q.q,'Reference entry: '+f2(a.entry),'Stop: '+f2(a.stop),'Take profit: '+f2(a.tp1),'Estimated risk incl. fees: $'+f2(risk),'Notional: $'+f2(notional),'This sends a real market order. Continue?'].join('\\n');
+ if(!confirm(summary))return;
  $('liveResult').textContent='Submitting protected live order…';
- try{const d=await workerRequest('/order',{symbol:'XAUUSDT',side,quantity:q.q,entry:a.entry,stopPrice:a.stop,takeProfitPrice:a.tp1,leverage:+$('lv').value,riskUsd:risk});$('liveResult').textContent='✅ '+(d.message||'Order submitted')+' • Entry order '+(d.entryOrderId||'')+' • SL '+(d.stopOrderId||'')+' • TP '+(d.takeProfitOrderId||'');}
- catch(e){$('liveResult').textContent='❌ Live order not confirmed: '+e.message}
+ try{const d=await workerRequest('/order',{symbol:'XAUUSDT',side,quantity:q.q,entry:a.entry,stopPrice:a.stop,takeProfitPrice:a.tp1,leverage:+$('lv').value,riskUsd:risk});$('liveResult').textContent='Order submitted: '+(d.message||'')+' • Entry '+(d.entryOrderId||'')+' • SL '+(d.stopOrderId||'')+' • TP '+(d.takeProfitOrderId||'');}
+ catch(e){$('liveResult').textContent='Live order not confirmed: '+e.message}
 }
-
 async function boot(){mk=mk_();stream();A=[];HH=[];an=null;px=null;pxT=0;pxO='';await Promise.all([loadRules(),refresh()])}
 $('mk').onchange=()=>{$('lv').disabled=mk_()==='spot';$('fe').value=mk_()==='spot'?'0.12':'0.07';boot()};$('tf').onchange=refresh;$('rr').onchange=()=>{an=calc(A,HH,px);paint()};$('ss').onchange=$('rr').onchange;$('em').onchange=()=>{if(an)paint()};['rk','mg','lv','fe'].forEach(i=>$(i).addEventListener('input',()=>{pos(an&&an.type!=='WAIT'?an:null);drawLog()}));
 addEventListener('resize',chart);document.addEventListener('visibilitychange',()=>{if(document.hidden){wsG++;if(ws){try{ws.close()}catch{}}}else{stream();refresh()}});addEventListener('online',()=>{stream();refresh()});
