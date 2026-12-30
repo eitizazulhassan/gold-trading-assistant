@@ -1,7 +1,7 @@
 {
-  "name": "Gold Trading Assistant V2",
-  "short_name": "Gold V2",
-  "description": "Gold futures and spot technical signals, risk planner and signal journal",
+  "name": "Gold Trading Assistant V8 AI",
+  "short_name": "Gold AI",
+  "description": "Gold futures and spot analysis, advanced AI decision filters, risk planner and secure confirmed futures execution",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#080f1c",
